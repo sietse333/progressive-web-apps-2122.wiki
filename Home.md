@@ -17,6 +17,11 @@ A service worker installation triggers an install event in the installing servic
 
 Once a service worker has successfully installed, it transitions into the activation stage. If there are any open pages controlled by the previous service worker, the new service worker enters a waiting state. The new service worker only activates when there are no longer any pages loaded that are still using the old service worker. This ensures that only one version of the service worker is running at any given time.
 
+## Client side vs server side rendering
+
+
+
+
 ## Speed wafs
 
 This is the speed of my original wafs project
