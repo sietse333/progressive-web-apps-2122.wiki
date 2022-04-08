@@ -48,6 +48,10 @@ Downsides of Clientside rendering
 - There's an additional step to be done on your server which is to configure it to route all requests to a single entry point and allow client-side routing to take over from there.
 - In most cases, requires an external library.
 
+## Critical rendering path
+
+Om de snelheid van mijn pagina heb ik meerdere dingen gedaan. Ik heb een Compression package en een minify package toegevoegd om mijn code kleiner te maken in size. Daarna begon ik met lighthouse tests te doen. De resultaten daarvan zie je hieronder.
+
 ## Speed wafs
 
 This is the speed of my original wafs project
@@ -56,13 +60,13 @@ This is the speed of my original wafs project
 
 ## Speed progressive wafs
 
-After some improvements i learned in the lessons i got it down to 99. But i just scaled the images down to a few pixels so it was kind of cheating. I also had some orange stats left that i wanted to take care of
+After some improvements i learned in the lessons i got it down to 99. But i just scaled the images down to a few pixels so it was kind of cheating. However now i know it was the fault of my images. I also had some orange stats left that i wanted to take care of.
 ![snelheid voorbeeld](https://user-images.githubusercontent.com/43068118/161925688-66c0fb0b-025f-440c-a6d2-cbde44a0156f.png)
 
 
 ## Final speed progressive wafs
 
-Finally i got it down to a 100 consistently. I only miss the 100 for best practices because i dont scale the images dynamically. But i didnt get that to work in time sadly.
+Finally i got it down to a 100 consistently. I only miss the 100 for best practices because i dont scale the images dynamically. But i didnt get that to work in time sadly. The problem was that my images didnt have a set width and height. The result of this was really heavy images that weren`t scaled right. So i gave them a set width and height and it fixed my problem.
 ![final desktop](https://user-images.githubusercontent.com/43068118/161926051-c22442a8-c7a2-414a-b32d-80143d487d2b.png)
 
 
