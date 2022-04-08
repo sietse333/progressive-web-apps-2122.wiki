@@ -19,8 +19,34 @@ Once a service worker has successfully installed, it transitions into the activa
 
 ## Client side vs server side rendering
 
+In Server side rendering, when the user makes a request to the webpage, the server prepares the HTML page by fetching the required data from the database and sends to the user's machine over the internet. Then the browser presents all the requested actions on the user UI. All these processes of fetching data from the database to creating an HTML page and sending it to the client are done in mere milliseconds.
 
+Client-side rendering means that a website’s JavaScript is rendered in your browser, rather than on the website’s server. So now, instead of getting all the content from the HTML doc, only the required HTML with the JS files will be rendered. The rendering time for the first upload is a bit slow. However, the next page loads will be very fast as we don't have to wait for every page render. Moreover, there is no need to reload the entire UI after every call to the server. The client-side framework manages to update UI with changed data by re-rendering only that particular DOM element.
 
+Benefits of Server Side rendering
+
+- The initial page of the website load is faster as there are fewer codes to render.
+- Good for minimal and static sites.
+- Search engines can crawl the site for better SEO.
+
+Downsides of Server side rendering
+
+- the site interactions are less.
+- Slow page rendering.
+- Full UI reloads.
+- Frequent server requests.
+
+Benefits of Clientside rendering
+
+- The app feels more responsive and users do not see the flash between page navigations due to full-page refreshes.
+- Fewer HTTP requests are made to the server, as the same assets do not have to be downloaded again for each page load.
+- API contract is not broken.
+
+Downsides of Clientside rendering
+
+- Heavier initial page load due to loading of the framework, app code, and assets required for multiple pages.
+- There's an additional step to be done on your server which is to configure it to route all requests to a single entry point and allow client-side routing to take over from there.
+- In most cases, requires an external library.
 
 ## Speed wafs
 
