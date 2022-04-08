@@ -1,4 +1,32 @@
-## What is a service worker
+
+## My Service worker
+
+The service worker has a couple of CORE_ASSETS. I save my "offline" "style" and "manifest" into a cache which is named CORE_CACHE_ VERSION. It also saves the pages you have visited into a separate HTML cache. So when your internet switches off you can still use the page. However if you try to visit a page which you havent visited yet you will be forwarded to the offline page which shows you that your internet might not be working
+
+## Critical rendering path
+
+Om de snelheid van mijn pagina heb ik meerdere dingen gedaan. Ik heb een Compression package en een minify package toegevoegd om mijn code kleiner te maken in size. Daarna begon ik met lighthouse tests te doen. De resultaten daarvan zie je hieronder.
+
+## Speed wafs
+
+This is the speed of my original wafs project
+![og wafs](https://user-images.githubusercontent.com/43068118/161925566-201151ac-ff80-47b6-825e-c78536127992.png)
+
+
+## Speed progressive wafs
+
+After some improvements i learned in the lessons i got it down to 99. But i just scaled the images down to a few pixels so it was kind of cheating. However now i know it was the fault of my images. I also had some orange stats left that i wanted to take care of.
+![snelheid voorbeeld](https://user-images.githubusercontent.com/43068118/161925688-66c0fb0b-025f-440c-a6d2-cbde44a0156f.png)
+
+
+## Final speed progressive wafs
+
+Finally i got it down to a 100 consistently. I only miss the 100 for best practices because i dont scale the images dynamically. But i didnt get that to work in time sadly. The problem was that my images didnt have a set width and height. The result of this was really heavy images that weren`t scaled right. So i gave them a set width and height and it fixed my problem.
+![final desktop](https://user-images.githubusercontent.com/43068118/161926051-c22442a8-c7a2-414a-b32d-80143d487d2b.png)
+
+
+
+## What is a service worker (explained)
 
 A service worker is a type of web worker. It's essentially a JavaScript file that runs separately from the main browser thread, intercepting network requests, caching or retrieving resources from the cache, and delivering push messages.
 
@@ -48,25 +76,5 @@ Downsides of Clientside rendering
 - There's an additional step to be done on your server which is to configure it to route all requests to a single entry point and allow client-side routing to take over from there.
 - In most cases, requires an external library.
 
-## Critical rendering path
-
-Om de snelheid van mijn pagina heb ik meerdere dingen gedaan. Ik heb een Compression package en een minify package toegevoegd om mijn code kleiner te maken in size. Daarna begon ik met lighthouse tests te doen. De resultaten daarvan zie je hieronder.
-
-## Speed wafs
-
-This is the speed of my original wafs project
-![og wafs](https://user-images.githubusercontent.com/43068118/161925566-201151ac-ff80-47b6-825e-c78536127992.png)
-
-
-## Speed progressive wafs
-
-After some improvements i learned in the lessons i got it down to 99. But i just scaled the images down to a few pixels so it was kind of cheating. However now i know it was the fault of my images. I also had some orange stats left that i wanted to take care of.
-![snelheid voorbeeld](https://user-images.githubusercontent.com/43068118/161925688-66c0fb0b-025f-440c-a6d2-cbde44a0156f.png)
-
-
-## Final speed progressive wafs
-
-Finally i got it down to a 100 consistently. I only miss the 100 for best practices because i dont scale the images dynamically. But i didnt get that to work in time sadly. The problem was that my images didnt have a set width and height. The result of this was really heavy images that weren`t scaled right. So i gave them a set width and height and it fixed my problem.
-![final desktop](https://user-images.githubusercontent.com/43068118/161926051-c22442a8-c7a2-414a-b32d-80143d487d2b.png)
 
 
